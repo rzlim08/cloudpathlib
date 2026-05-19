@@ -563,8 +563,14 @@ class CloudPath(metaclass=CloudPathMeta):
         yield from self._glob(selector, True)
 
     def iterdir(self) -> Generator[Self, None, None]:
+        # Compare modulo trailing slash so the directory-marker object for self
+        # (e.g. an S3 zero-byte key at "prefix/") is not yielded as a child of
+        # self. Inside iterdir, self is by definition being treated as a
+        # directory, so the file-vs-directory distinction of trailing slash
+        # does not apply here.
+        self_str = str(self).rstrip("/")
         for f, _ in self.client._list_dir(self, recursive=False):
-            if f != self:  # iterdir does not include itself in pathlib
+            if str(f).rstrip("/") != self_str:
                 yield f
 
     @staticmethod

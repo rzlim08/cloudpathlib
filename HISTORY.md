@@ -1,5 +1,9 @@
 # cloudpathlib Changelog
 
+## Unreleased
+
+- Fixed `iterdir` yielding the directory-marker object of `self` as a child when the path was constructed with a trailing slash (e.g. `S3Path("s3://bucket/dir/")`). The self-exclusion check now compares modulo a trailing slash, since inside `iterdir` the file-vs-directory slash distinction does not apply.
+
 ## v0.24.0 (2026-04-29)
 - Added support for S3 Multi-Region Access Point (MRAP) URLs in `S3Path` (Issue [#556](https://github.com/drivendataorg/cloudpathlib/issues/556), PR [#557](https://github.com/drivendataorg/cloudpathlib/pull/557))
 - Added support for Pydantic serialization (Issue [#537](https://github.com/drivendataorg/cloudpathlib/issues/537), PR [#538](https://github.com/drivendataorg/cloudpathlib/pull/538))
